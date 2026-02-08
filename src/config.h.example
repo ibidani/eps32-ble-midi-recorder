@@ -1,0 +1,9 @@
+// Copy this file to config.h and fill in your credentials
+const char* WIFI_SSID = "your-wifi-ssid";
+const char* WIFI_PASSWORD = "your-wifi-password";
+
+// Dropbox OAuth2 credentials
+// Create an app at https://www.dropbox.com/developers/apps
+const char* APP_KEY = "your-app-key";
+const char* APP_SECRET = "your-app-secret";
+const char* REFRESH_TOKEN = "your-refresh-token";
