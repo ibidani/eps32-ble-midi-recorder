@@ -1,12 +1,23 @@
-# Piano MIDI Recorder
+# Automatic Bluetooth MIDI Recorder
 
-An ESP32-based device that automatically records everything you play on a Bluetooth MIDI piano and uploads it to Dropbox as standard MIDI files. Never lose a musical idea again.
+[![Build](https://github.com/ibidani/esp32-ble-midi-recorder/actions/workflows/build.yml/badge.svg)](https://github.com/ibidani/esp32-ble-midi-recorder/actions/workflows/build.yml)
+[![Stars](https://img.shields.io/github/stars/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/stargazers)
+[![Forks](https://img.shields.io/github/forks/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/forks)
+[![Latest Release](https://img.shields.io/github/v/release/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/releases)
+[![Downloads](https://img.shields.io/github/downloads/ibidani/esp32-ble-midi-recorder/total)](https://github.com/ibidani/esp32-ble-midi-recorder/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/commits/main)
+[![License](https://img.shields.io/github/license/ibidani/esp32-ble-midi-recorder)](LICENSE)
+[![Views](https://visitor-badge.laobi.icu/badge?page_id=ibidani.esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder)
+
+An ESP32-based device that automatically records everything you play on any Bluetooth MIDI instrument and uploads it to Dropbox as standard MIDI files. Never lose a musical idea again.
+
+Works with **digital pianos**, **guitars** (via BLE MIDI adapters like Fishman TriplePlay, Jamstik, or WIDI), **wind controllers**, **electronic drum kits**, and any other instrument that transmits BLE MIDI.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Piano["🎹 Digital Piano"]
+    subgraph Piano["🎵 BLE MIDI Instrument"]
         BLE_TX["BLE MIDI\nTransmitter"]
     end
 
@@ -39,12 +50,12 @@ flowchart LR
 
 ## How It Works
 
-1. **ESP32 connects to your piano** via Bluetooth Low Energy (BLE MIDI)
+1. **ESP32 connects to your instrument** via Bluetooth Low Energy (BLE MIDI)
 2. **Starts recording automatically** when you play the first note
 3. **Stops after 10 seconds of silence** and generates a standard `.mid` file
 4. **Uploads to Dropbox** over WiFi — your recordings are waiting in the cloud
 
-No buttons. No laptop. No app. Just sit down and play.
+No buttons. No laptop. No app. Just pick up your instrument and play.
 
 ### Recording & Upload Lifecycle
 
@@ -85,7 +96,7 @@ sequenceDiagram
 ## Features
 
 - **Automatic recording** — starts on first note, stops on silence
-- **BLE MIDI** — wireless connection to any Bluetooth MIDI piano
+- **BLE MIDI** — wireless connection to any Bluetooth MIDI instrument
 - **Standard MIDI files** — compatible with any DAW, notation software, or MIDI player
 - **Cloud upload** — auto-uploads to Dropbox with OAuth2 refresh token flow
 - **Sustain pedal** — captures pedal (CC64) events
@@ -97,14 +108,19 @@ sequenceDiagram
 
 - **ESP32 dev board** (any variant with BLE support)
 - **USB cable** for power
-- A **Bluetooth MIDI piano** (e.g. Yamaha, Roland, Kawai, Casio with BLE MIDI)
+- Any **Bluetooth MIDI instrument**, for example:
+  - **Digital piano / keyboard** — Yamaha, Roland, Kawai, Casio with built-in BLE MIDI
+  - **Guitar** — Fishman TriplePlay, Jamstik, or any guitar + BLE MIDI adapter (e.g. CME WIDI)
+  - **Wind controller** — Artinoise re.corder, Robkoo R1, or similar
+  - **Electronic drums** — any kit with a BLE MIDI-capable module
+  - Any instrument with a standard MIDI output + a BLE MIDI adapter (e.g. WIDI Master)
 
 ## Setup
 
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/<your-username>/piano-midi-recorder.git
+git clone https://github.com/ibidani/esp32-ble-midi-recorder.git
 cd piano-midi-recorder
 cp src/config.h.example src/config.h
 ```
@@ -161,10 +177,21 @@ Monitor serial output:
 pio device monitor
 ```
 
+#### Alternative: Flash a pre-built binary
+
+If you don't want to install PlatformIO, download the latest `piano-midi-recorder-vX.Y.Z.bin` from the [Releases page](https://github.com/ibidani/esp32-ble-midi-recorder/releases) and flash with [esptool](https://github.com/espressif/esptool):
+
+```bash
+pip install esptool
+esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 piano-midi-recorder-vX.Y.Z.bin
+```
+
+> **Note:** Pre-built binaries contain placeholder credentials and won't connect to WiFi or Dropbox. You must build from source with your own `config.h`.
+
 ## Usage
 
 1. Power on the ESP32 — it connects to WiFi, then scans for BLE MIDI devices
-2. Turn on your piano's Bluetooth — the ESP32 connects automatically
+2. Turn on your instrument's Bluetooth (or BLE MIDI adapter) — the ESP32 connects automatically
 3. **Play!** Recording starts on the first note
 4. Stop playing — after 10s of silence, recording stops and uploads to Dropbox
 5. Find your `.mid` files in your Dropbox root (named `0001.mid`, `0002.mid`, ...)

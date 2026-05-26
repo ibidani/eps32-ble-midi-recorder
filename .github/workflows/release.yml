@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-pio-${{ hashFiles('platformio.ini') }}
+          restore-keys: ${{ runner.os }}-pio-
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Create stub config.h
+        run: cp src/config.h.example src/config.h
+
+      - name: Build firmware
+        run: pio run
+
+      - name: Stage release artifact
+        run: cp .pio/build/esp32dev/firmware.bin piano-midi-recorder-${{ github.ref_name }}.bin
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: piano-midi-recorder-${{ github.ref_name }}.bin
+          body: |
+            ## Flashing
+
+            Download `piano-midi-recorder-${{ github.ref_name }}.bin` and flash with [esptool](https://github.com/espressif/esptool):
+
+            ```bash
+            pip install esptool
+            esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 piano-midi-recorder-${{ github.ref_name }}.bin
+            ```
+
+            Replace `/dev/ttyUSB0` with your serial port (Windows: `COM3`, macOS: `/dev/cu.usbserial-*`).
+
+            > **The pre-built binary contains placeholder credentials.** You need to build from source with your own `src/config.h` to connect to WiFi and Dropbox. See the [README](https://github.com/ibidani/esp32-ble-midi-recorder#setup) for setup instructions.
