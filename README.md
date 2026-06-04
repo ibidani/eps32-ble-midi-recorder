@@ -1,13 +1,13 @@
 # Automatic Bluetooth MIDI Recorder
 
-[![Build](https://github.com/ibidani/esp32-ble-midi-recorder/actions/workflows/build.yml/badge.svg)](https://github.com/ibidani/esp32-ble-midi-recorder/actions/workflows/build.yml)
-[![Stars](https://img.shields.io/github/stars/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/stargazers)
-[![Forks](https://img.shields.io/github/forks/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/forks)
-[![Latest Release](https://img.shields.io/github/v/release/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/releases)
-[![Downloads](https://img.shields.io/github/downloads/ibidani/esp32-ble-midi-recorder/total)](https://github.com/ibidani/esp32-ble-midi-recorder/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/ibidani/esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder/commits/main)
-[![License](https://img.shields.io/github/license/ibidani/esp32-ble-midi-recorder)](LICENSE)
-[![Views](https://visitor-badge.laobi.icu/badge?page_id=ibidani.esp32-ble-midi-recorder)](https://github.com/ibidani/esp32-ble-midi-recorder)
+[![Build](https://github.com/ibidani/bluetooth-midi-recorder/actions/workflows/build.yml/badge.svg)](https://github.com/ibidani/bluetooth-midi-recorder/actions/workflows/build.yml)
+[![Stars](https://img.shields.io/github/stars/ibidani/bluetooth-midi-recorder)](https://github.com/ibidani/bluetooth-midi-recorder/stargazers)
+[![Forks](https://img.shields.io/github/forks/ibidani/bluetooth-midi-recorder)](https://github.com/ibidani/bluetooth-midi-recorder/forks)
+[![Latest Release](https://img.shields.io/github/v/release/ibidani/bluetooth-midi-recorder)](https://github.com/ibidani/bluetooth-midi-recorder/releases)
+[![Downloads](https://img.shields.io/github/downloads/ibidani/bluetooth-midi-recorder/total)](https://github.com/ibidani/bluetooth-midi-recorder/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/ibidani/bluetooth-midi-recorder)](https://github.com/ibidani/bluetooth-midi-recorder/commits/main)
+[![License](https://img.shields.io/github/license/ibidani/bluetooth-midi-recorder)](LICENSE)
+[![Views](https://visitor-badge.laobi.icu/badge?page_id=ibidani.bluetooth-midi-recorder)](https://github.com/ibidani/bluetooth-midi-recorder)
 
 An ESP32-based device that automatically records everything you play on any Bluetooth MIDI instrument and uploads it to Dropbox as standard MIDI files. Never lose a musical idea again.
 
@@ -120,8 +120,8 @@ sequenceDiagram
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/ibidani/esp32-ble-midi-recorder.git
-cd piano-midi-recorder
+git clone https://github.com/ibidani/bluetooth-midi-recorder.git
+cd bluetooth-midi-recorder
 cp src/config.h.example src/config.h
 ```
 
@@ -179,11 +179,11 @@ pio device monitor
 
 #### Alternative: Flash a pre-built binary
 
-If you don't want to install PlatformIO, download the latest `piano-midi-recorder-vX.Y.Z.bin` from the [Releases page](https://github.com/ibidani/esp32-ble-midi-recorder/releases) and flash with [esptool](https://github.com/espressif/esptool):
+If you don't want to install PlatformIO, download the latest `bluetooth-midi-recorder-vX.Y.Z.bin` from the [Releases page](https://github.com/ibidani/bluetooth-midi-recorder/releases) and flash with [esptool](https://github.com/espressif/esptool):
 
 ```bash
 pip install esptool
-esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 piano-midi-recorder-vX.Y.Z.bin
+esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 bluetooth-midi-recorder-vX.Y.Z.bin
 ```
 
 > **Note:** Pre-built binaries contain placeholder credentials and won't connect to WiFi or Dropbox. You must build from source with your own `config.h`.

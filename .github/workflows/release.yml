@@ -36,23 +36,23 @@ jobs:
         run: pio run
 
       - name: Stage release artifact
-        run: cp .pio/build/esp32dev/firmware.bin piano-midi-recorder-${{ github.ref_name }}.bin
+        run: cp .pio/build/esp32dev/firmware.bin bluetooth-midi-recorder-${{ github.ref_name }}.bin
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: piano-midi-recorder-${{ github.ref_name }}.bin
+          files: bluetooth-midi-recorder-${{ github.ref_name }}.bin
           body: |
             ## Flashing
 
-            Download `piano-midi-recorder-${{ github.ref_name }}.bin` and flash with [esptool](https://github.com/espressif/esptool):
+            Download `bluetooth-midi-recorder-${{ github.ref_name }}.bin` and flash with [esptool](https://github.com/espressif/esptool):
 
             ```bash
             pip install esptool
-            esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 piano-midi-recorder-${{ github.ref_name }}.bin
+            esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 bluetooth-midi-recorder-${{ github.ref_name }}.bin
             ```
 
             Replace `/dev/ttyUSB0` with your serial port (Windows: `COM3`, macOS: `/dev/cu.usbserial-*`).
 
-            > **The pre-built binary contains placeholder credentials.** You need to build from source with your own `src/config.h` to connect to WiFi and Dropbox. See the [README](https://github.com/ibidani/esp32-ble-midi-recorder#setup) for setup instructions.
+            > **The pre-built binary contains placeholder credentials.** You need to build from source with your own `src/config.h` to connect to WiFi and Dropbox. See the [README](https://github.com/ibidani/bluetooth-midi-recorder#setup) for setup instructions.
